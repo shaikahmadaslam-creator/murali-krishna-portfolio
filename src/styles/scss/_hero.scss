@@ -4,51 +4,126 @@ hero
 
 ------------------------------------------- */
 .mil-hero {
-  & .mil-hero-content {
-    padding-bottom: 110px;
-    z-index: 2;
+  position: relative;
+  min-height: 100vh;
 
-    @media screen and (max-width: 992px) {
-      padding-bottom: 80px;
-    }
+  & .mi-invert-fix {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100vh;
+    overflow: hidden;
   }
 
-  & .mil-hero-field {
-    opacity: 0;
+  & .container {
+    position: relative;
+    z-index: 2;
+    pointer-events: all;
   }
 
   & .mil-hero-glow {
     position: absolute;
     top: 0;
     left: 0;
-    width: 560px;
-    height: 560px;
+    width: 640px;
+    height: 640px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(110, 99, 232, 0.3) 0%, rgba(110, 99, 232, 0) 64%);
+    background: radial-gradient(circle, rgba(110, 99, 232, 0.28) 0%, rgba(110, 99, 232, 0) 62%);
     opacity: 0;
     pointer-events: none;
     z-index: 1;
   }
 
+  & .mil-hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 120px 120px;
+    -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
+    mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  & .mil-hero-content {
+    padding: 150px 0 60px;
+
+    @media screen and (max-height: 800px) {
+      padding: 120px 0 44px;
+    }
+
+    @media screen and (max-width: 992px) {
+      padding: 130px 0 40px;
+    }
+  }
+
+  & .mil-hero-top {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 26px;
+
+    @media screen and (max-width: 768px) {
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  }
+
+  & .mil-hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 16px 8px 12px;
+    border: 1px solid $lt-10;
+    border-radius: 40px;
+    color: $lt-70;
+    font-size: 13px;
+  }
+
+  & .mil-hero-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #4ade80;
+    animation: mil-pulse 2.2s ease-out infinite;
+  }
+
+  & .mil-hero-greeting {
+    color: $lt-50;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+
+  & .mil-hero-stage {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 48px;
+
+    @media screen and (max-width: 992px) {
+      margin-bottom: 36px;
+    }
+  }
+
   & .mil-hero-title {
-    font-size: clamp(48px, 6.2vw, 96px);
-    line-height: 1;
-    letter-spacing: -0.025em;
-    margin-bottom: 34px;
+    margin: 0;
+    color: $light;
+    font-size: clamp(64px, min(12.4vw, 21vh), 184px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    font-weight: 700;
   }
 
   & .mil-hero-line {
     display: block;
-    position: relative;
-    width: fit-content;
-    max-width: 100%;
+    white-space: nowrap;
 
-    &:first-child {
-      font-size: 0.42em;
-      font-weight: 300;
-      letter-spacing: 0;
-      color: $lt-60;
-      margin-bottom: 0.45em;
+    &:nth-child(2) {
+      padding-left: 0.14em;
     }
   }
 
@@ -56,72 +131,86 @@ hero
     display: inline-block;
     overflow: hidden;
     vertical-align: top;
-    padding-bottom: 0.1em;
-    margin-right: 0.22em;
-
-    &:last-of-type {
-      margin-right: 0;
-    }
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
   }
 
-  & .mil-hero-word {
+  & .mil-hero-char {
+    --mil-weight: 700;
     display: inline-block;
+    font-weight: 700;
+    font-variation-settings: "wght" var(--mil-weight);
     transform: translateY(110%);
     will-change: transform;
   }
 
-  & .mil-hero-stroke {
-    position: absolute;
-    left: 0;
-    bottom: -0.02em;
-    width: 100%;
-    height: 0.2em;
-    overflow: visible;
-    pointer-events: none;
+  & .mil-hero-portrait {
+    position: relative;
+    flex-shrink: 0;
+    width: clamp(160px, 17vw, 250px);
+    aspect-ratio: 4 / 5;
+    border-radius: 140px 140px 24px 24px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(110, 99, 232, 0.35), rgba(110, 99, 232, 0.05));
+    box-shadow: 0 40px 80px -40px rgba(110, 99, 232, 0.6);
 
-    & path {
-      fill: none;
-      stroke: $accent;
-      stroke-width: 5;
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      filter: grayscale(100%) contrast(1.05);
+      transition: filter $t-lg;
+    }
+
+    &:hover img {
+      filter: grayscale(0%) contrast(1);
+    }
+
+    @media screen and (max-width: 992px) {
+      display: none;
     }
   }
 
-  & .mil-hero-fade {
-    opacity: 0;
-    transform: translateY(24px);
+  & .mil-hero-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: end;
+
+    @media screen and (max-width: 992px) {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
   }
 
   & .mil-hero-subtitle {
-    color: $lt-70;
-    font-size: 21px;
-    font-weight: 300;
-    line-height: 140%;
-    margin-bottom: 16px;
-
-    @media screen and (max-width: 768px) {
-      font-size: 18px;
-    }
+    margin: 0 0 14px;
+    color: $light;
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-weight: 500;
+    line-height: 130%;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
   & .mil-hero-text {
-    color: $lt-40;
-    max-width: 54ch;
-    margin-bottom: 50px;
-
-    @media screen and (max-width: 992px) {
-      margin-bottom: 40px;
-    }
+    max-width: 52ch;
+    margin: 0;
+    color: $lt-50;
+    font-size: 16px;
+    line-height: 165%;
   }
 
   & .mil-hero-actions {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     flex-wrap: wrap;
     gap: 36px;
 
-    @media screen and (max-width: 768px) {
+    @media screen and (max-width: 992px) {
+      justify-content: flex-start;
       gap: 24px;
     }
   }
@@ -163,17 +252,113 @@ hero
     }
   }
 
+  & .mil-hero-marquee {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    overflow: hidden;
+    padding: 22px 0;
+    border-top: 1px solid $lt-10;
+    pointer-events: all;
+
+    &:hover .mil-hero-marquee-track {
+      animation-play-state: paused;
+    }
+  }
+
+  & .mil-hero-marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    animation: mil-marquee 30s linear infinite;
+
+    & li {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      padding-right: 34px;
+      color: $lt-60;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    & i {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: $accent;
+    }
+  }
+
+  & .mil-hero-scroll {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: $lt-50;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    pointer-events: all;
+    transition: color $t-md;
+
+    & .mil-hero-scroll-line {
+      position: relative;
+      width: 1px;
+      height: 56px;
+      background-color: $lt-20;
+      overflow: hidden;
+
+      &:after {
+        content: "";
+        position: absolute;
+        top: -100%;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: $accent;
+        animation: mil-scroll-hint 2s ease-in-out infinite;
+      }
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $light;
+    }
+
+    @media screen and (max-width: 1200px) {
+      display: none;
+    }
+  }
+
+  & .mil-hero-fade {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
   & a:focus-visible {
     outline: 1px solid $light;
-    outline-offset: -1px;
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    & .mil-hero-glow {
+    & .mil-hero-glow,
+    & .mil-hero-scroll-line:after {
       display: none;
     }
 
-    & .mil-hero-word {
+    & .mil-hero-char {
       transform: none;
     }
 
@@ -181,5 +366,25 @@ hero
       opacity: 1;
       transform: none;
     }
+
+    & .mil-hero-marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+
+      &[aria-hidden="true"] {
+        display: none;
+      }
+    }
+  }
+}
+
+@keyframes mil-scroll-hint {
+  0% {
+    top: -100%;
+  }
+
+  60%,
+  100% {
+    top: 100%;
   }
 }

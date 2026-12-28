@@ -3,15 +3,27 @@ import Link from "next/link";
 
 import Data from "@data/sections/hero-1.json";
 import ArrowIcon from "@layouts/svg-icons/Arrow";
-import Pentagon from "@layouts/pentagon/Index";
 import { HeroAnimation } from "@common/heroAnims";
 
-const stripTags = (value) => value.replace(/<[^>]*>/g, "").trim();
+const stripTags = (value) => String(value ?? "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 
-const titleLines = Data.title
-  .split(/<br\s*\/?>/i)
-  .map(stripTags)
-  .filter(Boolean);
+const titleText = stripTags(Data?.title);
+const titleWords = titleText.split(" ").filter(Boolean);
+const nameStart = titleWords.findIndex((word) => /^i['’]m$/i.test(word)) + 1;
+const greeting = titleWords.slice(0, nameStart).join(" ");
+const nameWords = titleWords.slice(nameStart);
+const marquee = Array.isArray(Data?.marquee) ? Data.marquee.filter(Boolean) : [];
+
+const MarqueeRow = ({ hidden }) => (
+  <ul className="mil-hero-marquee-track" aria-hidden={hidden ? "true" : undefined}>
+    {marquee.map((item) => (
+      <li key={`${hidden ? "clone" : "item"}-${item}`}>
+        <span>{item}</span>
+        <i aria-hidden="true" />
+      </li>
+    ))}
+  </ul>
+);
 
 const HeroOne = () => {
   const rootRef = useRef(null);
@@ -24,127 +36,75 @@ const HeroOne = () => {
   }, []);
 
   return (
-    <>
-      {/* banner */}
-      <section className="mil-banner mil-dark-bg mil-hero" ref={rootRef}>
-        <div className="mi-invert-fix">
-          <div className="mil-hero-glow" aria-hidden="true" />
+    <section className="mil-dark-bg mil-hero" ref={rootRef}>
+      <div className="mi-invert-fix">
+        <div className="mil-hero-glow" aria-hidden="true" />
+        <div className="mil-hero-grid" aria-hidden="true" />
 
-          <div className="mil-animation-frame mil-hero-field">
-            <div
-              className="mil-animation mil-position-1 mil-scale"
-              data-depth="1"
-              data-value-1="7"
-              data-value-2="1.6"
-            >
-              <Pentagon />
+        <div className="container">
+          <div className="mil-hero-content">
+            <div className="mil-hero-top mil-hero-fade">
+              {Data?.status ? (
+                <p className="mil-hero-status">
+                  <span className="mil-hero-status-dot" aria-hidden="true" />
+                  {Data.status}
+                </p>
+              ) : null}
+              <span className="mil-hero-greeting">{greeting}</span>
             </div>
-            <div
-              className="mil-animation mil-position-2 mil-scale"
-              data-depth="0.45"
-              data-value-1="4"
-              data-value-2="1"
-            >
-              <Pentagon />
-            </div>
-            <div
-              className="mil-animation mil-position-3 mil-scale"
-              data-depth="0.25"
-              data-value-1="1.2"
-              data-value-2=".1"
-            >
-              <Pentagon />
-            </div>
-          </div>
 
-          <div className="mil-gradient" />
-
-          <div className="container">
-            <div className="mil-banner-content mil-hero-content">
-              <div className="row">
-                <div className="col-lg-10 col-xl-9">
-                  <h1 className="mil-muted mil-hero-title">
-                    {titleLines.map((line, lineIndex) => (
-                      <span className="mil-hero-line" key={line}>
-                        {line.split(" ").map((word, wordIndex) => (
-                          <span className="mil-hero-mask" key={`${word}-${wordIndex}`}>
-                            <span className="mil-hero-word">{word}</span>
-                          </span>
-                        ))}
-                        {lineIndex === titleLines.length - 1 && (
-                          <svg
-                            className="mil-hero-stroke"
-                            viewBox="0 0 600 24"
-                            preserveAspectRatio="none"
-                            aria-hidden="true"
-                          >
-                            <path d="M4 17 C 150 4, 330 24, 596 9" />
-                          </svg>
-                        )}
+            <div className="mil-hero-stage">
+              <h1 className="mil-hero-title">
+                {nameWords.map((word, wordIndex) => (
+                  <span className="mil-hero-line" key={`${word}-${wordIndex}`}>
+                    {Array.from(word).map((char, charIndex) => (
+                      <span className="mil-hero-mask" key={`${char}-${charIndex}`}>
+                        <span className="mil-hero-char">{char}</span>
                       </span>
                     ))}
-                  </h1>
+                  </span>
+                ))}
+              </h1>
 
-                  <p className="mil-hero-subtitle mil-hero-fade">{Data.subTitle}</p>
-                  <p className="mil-hero-text mil-hero-fade">{Data.description}</p>
-
-                  <div className="mil-hero-actions mil-hero-fade">
-                    <Link
-                      href={Data.button1.link}
-                      target="_blank"
-                      className="mil-button mil-arrow-place mil-hero-magnetic"
-                    >
-                      <span>{Data.button1.label}</span>
-                      <ArrowIcon />
-                    </Link>
-                    <a href="#case-study" className="mil-hero-link">
-                      View case studies
-                    </a>
-                  </div>
+              {Data?.portrait?.url ? (
+                <div className="mil-hero-portrait mil-hero-fade" data-depth="0.3">
+                  <img src={Data.portrait.url} alt={Data.portrait.alt ?? ""} />
                 </div>
-              </div>
+              ) : null}
+            </div>
 
-              <div className="mil-circle-text mil-hero-fade">
-                <svg
-                  version="1.1"
-                  xmlns="http://www.w3.org/2000/svg"
-                  xmlnsXlink="http://www.w3.org/1999/xlink"
-                  x="0px"
-                  y="0px"
-                  viewBox="0 0 300 300"
-                  enableBackground="new 0 0 300 300"
-                  xmlSpace="preserve"
-                  className="mil-ct-svg mil-rotate"
-                  data-value="360"
-                >
-                  <defs>
-                    <path
-                      id="circlePath"
-                      d="M 150, 150 m -60, 0 a 60,60 0 0,1 120,0 a 60,60 0 0,1 -120,0 "
-                    />
-                  </defs>
-                  <circle cx="150" cy="100" r="75" fill="none" />
-                  <g>
-                    <use xlinkHref="#circlePath" fill="none" />
-                    <text style={{ letterSpacing: "6.5px" }}>
-                      <textPath xlinkHref="#circlePath">Scroll down - Scroll down - </textPath>
-                    </text>
-                  </g>
-                </svg>
-                <a
-                  href="#about"
-                  className="mil-button mil-arrow-place mil-icon-button mil-arrow-down"
-                  aria-label="Scroll to about"
-                >
+            <div className="mil-hero-bottom">
+              <div className="mil-hero-copy">
+                <p className="mil-hero-subtitle mil-hero-fade">{Data.subTitle}</p>
+                <p className="mil-hero-text mil-hero-fade">{Data.description}</p>
+              </div>
+              <div className="mil-hero-actions mil-hero-fade">
+                <Link href={Data.button1.link} target="_blank" className="mil-button mil-arrow-place mil-hero-magnetic">
+                  <span>{Data.button1.label}</span>
                   <ArrowIcon />
+                </Link>
+                <a href="#case-study" className="mil-hero-link">
+                  View case studies
                 </a>
               </div>
             </div>
           </div>
         </div>
-      </section>
-      {/* banner end */}
-    </>
+
+        {marquee.length > 0 ? (
+          <div className="mil-hero-marquee mil-hero-fade" aria-label="Focus areas">
+            <MarqueeRow />
+            <MarqueeRow hidden />
+          </div>
+        ) : null}
+
+        <a href="#about" className="mil-hero-scroll mil-hero-fade" aria-label="Scroll to about">
+          <span className="mil-hero-scroll-line" aria-hidden="true" />
+          <span>Scroll</span>
+        </a>
+      </div>
+    </section>
   );
 };
+
 export default HeroOne;

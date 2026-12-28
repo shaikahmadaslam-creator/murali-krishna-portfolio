@@ -5,5 +5,18 @@
     "button1": {
         "link": "/docs/portfolio.pdf",
         "label": "My Resume"
-    }
+    },
+    "status": "Looking for full time job opportunities..",
+    "portrait": {
+        "url": "/img/faces/murali.png",
+        "alt": "Murali Krishna"
+    },
+    "marquee": [
+        "Senior Product Designer",
+        "UX Research",
+        "UI Design",
+        "Design Systems",
+        "Prototyping",
+        "Web & Mobile"
+    ]
 }
