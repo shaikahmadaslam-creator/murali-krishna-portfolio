@@ -50,7 +50,7 @@ const CaseActions = ({ item }) => {
 const CaseCard = ({ item, index }) => {
   const flipped = index % 2 === 1;
   const cover = (
-    <div className={`mil-case-cover mil-reveal${flipped ? " mil-case-cover-right" : ""}`} data-reveal={flipped ? "right" : "left"}>
+    <div className={`mil-case-cover mil-reveal${flipped ? " mil-case-cover-right" : ""}`} data-reveal={flipped ? "right" : "left"} data-parallax="true">
       <img src={item.image} alt={item.title} loading="lazy" />
     </div>
   );
@@ -59,7 +59,7 @@ const CaseCard = ({ item, index }) => {
     <article className={`mil-case-card${flipped ? " mil-case-card-flipped" : ""}`}>
       <div className="mil-case-media">
         {item?.projectLink ? (
-          <Link href={item.projectLink} className="mil-case-media-link" aria-label={`Read the ${item.title} case study`}>
+          <Link href={item.projectLink} className="mil-case-media-link mil-more" aria-label={`Read the ${item.title} case study`}>
             {cover}
           </Link>
         ) : (
@@ -100,7 +100,7 @@ const MyCaseStudy = () => {
     <section id="case-study" className="mil-cases" ref={rootRef}>
       <div className="container">
         <div className="mil-cases-head">
-          <h3 className="mil-up">My Case Study</h3>
+          <h3 className="mil-split">My Case Study</h3>
           <p className="mil-cases-lead mil-up">Selected product work across food delivery, retail, SaaS, fintech and design systems.</p>
         </div>
         <div className="mil-cases-list">

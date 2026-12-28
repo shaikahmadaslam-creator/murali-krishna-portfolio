@@ -27,7 +27,7 @@ const TestimonialSlider = () => {
     <section className="mil-soft-bg mil-voices" ref={rootRef} aria-label="What people say">
       <div className="container">
         <div className="mil-cases-head">
-          <h3 className="mil-up">Kind words</h3>
+          <h3 className="mil-split">Kind words</h3>
           <p className="mil-cases-lead mil-up">From the people I have shipped products with.</p>
         </div>
         <div className="mil-voices-grid mil-reveal-group">

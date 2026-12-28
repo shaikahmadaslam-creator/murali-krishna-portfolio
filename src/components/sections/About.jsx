@@ -1,21 +1,31 @@
+import { useEffect, useRef } from "react";
+
 import Data from "@data/sections/about.json";
 import LinesIcon from "@layouts/svg-icons/Lines";
 import Link from "next/link";
 import ArrowIcon from "@layouts/svg-icons/Arrow";
 
+import { RevealAnimation } from "../../common/revealAnims";
+
 const AboutSection = () => {
+  const rootRef = useRef(null);
+
+  useEffect(function playAboutReveals() {
+    const stop = RevealAnimation(rootRef.current);
+    return function cleanupAboutReveals() {
+      stop();
+    };
+  }, []);
+
   return (
     <>
       {/* about */}
-      <section id="about">
+      <section id="about" ref={rootRef}>
         <div className="container mil-p-120-30">
           <div className="row justify-content-between align-items-center">
             <div className="col-lg-6 col-xl-5">
               <div className="mil-mb-90">
-                <h3
-                  className="mil-up mil-mb-60 "
-                  dangerouslySetInnerHTML={{ __html: Data.title }}
-                />
+                <h3 className="mil-split mil-mb-60">{Data.title}</h3>
                 <div
                   className="mil-text mil-up mil-mb-30"
                   dangerouslySetInnerHTML={{ __html: Data.description }}
@@ -34,7 +44,7 @@ const AboutSection = () => {
               </div>
             </div>
             <div className="col-lg-5">
-              <div className="mil-about-photo mil-mb-90">
+              <div className="mil-about-photo mil-mb-90 mil-tilt">
                 <div className="mil-lines-place">
                   <LinesIcon />
                 </div>

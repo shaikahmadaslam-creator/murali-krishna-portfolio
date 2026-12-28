@@ -1,11 +1,14 @@
 import Data from "@data/sections/services.json";
 
 const tools = (Data.images ?? []).filter((item) => item?.url && item?.title);
+const half = Math.ceil(tools.length / 2);
+const firstRow = tools.slice(0, half);
+const secondRow = tools.slice(half).concat(tools.slice(0, half));
 
-const ToolRow = ({ hidden }) => (
+const ToolRow = ({ hidden, items, prefix }) => (
   <ul className="mil-tools-track" aria-hidden={hidden ? "true" : undefined}>
-    {tools.map((item) => (
-      <li className="mil-tool-chip" key={`${hidden ? "clone" : "tool"}-${item.title}`}>
+    {items.map((item) => (
+      <li className="mil-tool-chip" key={`${prefix}-${hidden ? "clone" : "tool"}-${item.title}`}>
         <span className="mil-tool-chip-icon">
           <img src={item.url} alt="" loading="lazy" />
         </span>
@@ -28,8 +31,12 @@ const ServicesSection = () => {
           </div>
         </div>
         <div className="mil-tools-marquee mil-up">
-          <ToolRow />
-          <ToolRow hidden />
+          <ToolRow items={firstRow} prefix="a" />
+          <ToolRow items={firstRow} prefix="a" hidden />
+        </div>
+        <div className="mil-tools-marquee mil-tools-marquee-reverse mil-up">
+          <ToolRow items={secondRow} prefix="b" />
+          <ToolRow items={secondRow} prefix="b" hidden />
         </div>
       </div>
     </section>

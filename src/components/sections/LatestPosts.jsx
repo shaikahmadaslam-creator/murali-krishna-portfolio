@@ -21,14 +21,14 @@ const LatestPostsSection = () => {
     <section id="my-passion" className="mil-passion" ref={rootRef}>
       <div className="container">
         <div className="mil-cases-head">
-          <h3 className="mil-up">My Passion</h3>
+          <h3 className="mil-split">My Passion</h3>
           <p className="mil-cases-lead mil-up">What I make when nobody is asking: drawings and photographs.</p>
         </div>
         <div className="row">
           {items.map((item, index) => (
             <div className="col-lg-6" key={item.link}>
-              <Link href={item.link} className="mil-passion-card">
-                <span className="mil-passion-cover mil-reveal" data-reveal={index % 2 ? "right" : "left"}>
+              <Link href={item.link} className="mil-passion-card mil-more mil-tilt">
+                <span className="mil-passion-cover mil-reveal" data-reveal={index % 2 ? "right" : "left"} data-parallax="true">
                   <img src={item.image} alt={item.kicker ?? item.title ?? ""} loading="lazy" />
                 </span>
                 <span className="mil-passion-meta">

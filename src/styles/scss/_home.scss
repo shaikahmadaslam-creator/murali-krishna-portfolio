@@ -1426,3 +1426,49 @@ home sections
     }
   }
 }
+
+/* creative layer */
+.mil-split {
+  & .mil-split-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  & .mil-split-char {
+    display: inline-block;
+    transform: translateY(110%);
+    will-change: transform;
+  }
+}
+
+.mil-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mil-tools {
+  & .mil-tools-marquee + .mil-tools-marquee {
+    margin-top: 14px;
+  }
+
+  & .mil-tools-marquee-reverse .mil-tools-track {
+    animation-direction: reverse;
+    animation-duration: 46s;
+  }
+}
+
+.mil-case-cover,
+.mil-passion-cover {
+  & img {
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mil-split .mil-split-char {
+    transform: none;
+  }
+}
