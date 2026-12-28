@@ -524,3 +524,905 @@ home sections
     outline-offset: 4px;
   }
 }
+
+/* about extras */
+.mil-about-domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 34px;
+  list-style: none;
+
+  & li {
+    padding: 7px 14px;
+    border: 1px solid $dt-10;
+    border-radius: 40px;
+    color: $dt-60;
+    font-size: 13px;
+    transition: border-color $t-md, color $t-md, background-color $t-md;
+
+    &:hover {
+      border-color: $accent;
+      color: $dark;
+      background-color: rgba(110, 99, 232, 0.08);
+    }
+  }
+}
+
+.mil-about-frame {
+  & img {
+    transition: filter $t-lg;
+  }
+
+  &:hover img {
+    filter: saturate(1.05);
+  }
+}
+
+/* voices */
+.mil-voices {
+  padding: 120px 0;
+
+  @media screen and (max-width: 992px) {
+    padding: 90px 0;
+  }
+}
+
+.mil-voices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+
+  @media screen and (max-width: 992px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mil-voice {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin: 0;
+  padding: 44px 44px 40px;
+  border: 1px solid $dt-5;
+  border-radius: 10px;
+  background-color: $light;
+  transition: transform $t-md, box-shadow $t-md, border-color $t-md;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(110, 99, 232, 0.35);
+    box-shadow: 0 30px 60px -40px rgba(110, 99, 232, 0.45);
+  }
+
+  & .mil-quote-mark {
+    width: 34px;
+    height: 34px;
+    fill: $accent;
+  }
+
+  & blockquote {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-style: normal;
+
+    & p {
+      margin: 0;
+      color: $dt-70;
+      font-size: 17px;
+      font-style: normal;
+      line-height: 165%;
+    }
+  }
+
+  & figcaption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 26px;
+    border-top: 1px solid $dt-5;
+
+    & img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    & span {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    & strong {
+      font-size: 16px;
+      font-weight: 500;
+      color: $dark;
+    }
+
+    & small {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: $dt-50;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    padding: 30px 26px 28px;
+  }
+}
+
+/* footer */
+.mil-footer {
+  & .mi-invert-fix {
+    padding: 120px 0 40px;
+
+    @media screen and (max-width: 992px) {
+      padding: 90px 0 30px;
+    }
+  }
+}
+
+.mil-footer-top {
+  padding-bottom: 70px;
+  margin-bottom: 60px;
+  border-bottom: 1px solid $lt-10;
+
+  @media screen and (max-width: 768px) {
+    padding-bottom: 50px;
+    margin-bottom: 44px;
+  }
+}
+
+.mil-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 8px 16px 8px 12px;
+  border: 1px solid $lt-10;
+  border-radius: 40px;
+  color: $lt-70;
+  font-size: 13px;
+
+  & .mil-footer-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+    animation: mil-pulse 2.2s ease-out infinite;
+  }
+}
+
+@keyframes mil-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(74, 222, 128, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+.mil-footer-title {
+  max-width: 14ch;
+  margin-bottom: 36px;
+  color: $light;
+  font-size: clamp(40px, 5.6vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.mil-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 70px;
+
+  @media screen and (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    margin-bottom: 50px;
+  }
+}
+
+.mil-footer-nav {
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 34px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  & a {
+    position: relative;
+    display: inline-block;
+    padding: 4px 0;
+    color: $lt-70;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color $t-md;
+
+    &:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: $accent;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform $t-md;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $light;
+
+      &:after {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid $light;
+      outline-offset: 4px;
+    }
+  }
+
+  & .mil-active a {
+    color: $accent;
+  }
+}
+
+.mil-footer-social-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+
+  @media screen and (max-width: 768px) {
+    align-items: flex-start;
+  }
+}
+
+.mil-footer-follow {
+  margin: 0;
+  color: $lt-40;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.mil-footer-social {
+  display: flex;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  & a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid $lt-10;
+    border-radius: 50%;
+    color: $lt-80;
+    transition: transform $t-md, border-color $t-md, background-color $t-md, color $t-md;
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      transition: transform $t-md;
+    }
+
+    &:before {
+      content: attr(data-label);
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background-color: $light;
+      color: $dark;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, 6px);
+      transition: opacity $t-md, transform $t-md;
+      pointer-events: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-4px);
+      border-color: $accent;
+      background-color: $accent;
+      color: $light;
+
+      & svg {
+        transform: scale(1.1);
+      }
+
+      &:before {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    &:focus-visible {
+      outline: 1px solid $light;
+      outline-offset: 3px;
+    }
+  }
+}
+
+.mil-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 30px;
+  border-top: 1px solid $lt-10;
+
+  & p {
+    margin: 0;
+    color: $lt-40;
+    font-size: 13px;
+  }
+
+  @media screen and (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.mil-footer-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: $lt-70;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color $t-md;
+
+  & svg {
+    width: 36px;
+    height: 36px;
+    padding: 9px;
+    border-radius: 50%;
+    background-color: $lt-10;
+    transform: rotate(-90deg);
+    transition: $t-md;
+
+    & path {
+      fill: $light;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $light;
+
+    & svg {
+      background-color: $accent;
+      transform: rotate(-90deg) translateX(4px);
+    }
+  }
+}
+
+/* menu aside */
+.mil-menu-aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  height: 100vh;
+  padding: 0 0 70px 60px;
+  border-left: 1px solid $lt-10;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: $t-md;
+
+  @media screen and (max-width: 1200px) {
+    display: none;
+  }
+
+  @media screen and (max-height: 700px) {
+    display: none;
+  }
+}
+
+.mil-menu-frame.mil-active .mil-menu-aside {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.6s;
+}
+
+.mil-menu-aside-kicker {
+  margin: 0;
+  color: $accent;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.mil-menu-aside-mail {
+  color: $light;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color $t-md;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent;
+  }
+}
+
+.mil-menu-aside-note {
+  max-width: 40ch;
+  margin: 0;
+  color: $lt-50;
+  font-size: 15px;
+  line-height: 160%;
+}
+
+.mil-menu-aside-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 10px 12px;
+    border: 1px solid $lt-10;
+    border-radius: 40px;
+    color: $lt-70;
+    font-size: 13px;
+    transition: $t-md;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $accent;
+      background-color: $accent;
+      color: $light;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.mil-main-menu ul li a {
+  font-size: clamp(34px, 3.6vw, 52px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* journey (about page) */
+.mil-journey {
+  padding-bottom: 120px;
+
+  & .mil-inner-banner .mil-banner-content {
+    padding-top: 150px;
+
+    @media screen and (max-width: 1200px) {
+      padding-top: 180px;
+    }
+  }
+
+  & .mil-breadcrumbs {
+    margin-bottom: 40px;
+  }
+
+  @media screen and (max-width: 992px) {
+    padding-bottom: 90px;
+  }
+}
+
+.mil-journey-intro {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 110px;
+
+  @media screen and (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 70px;
+  }
+}
+
+.mil-journey-title {
+  margin-bottom: 34px;
+  font-size: clamp(34px, 4.2vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.mil-journey-lead {
+  max-width: 52ch;
+  margin: 0;
+  color: $dt-60;
+  font-size: 19px;
+  line-height: 160%;
+
+  @media screen and (max-width: 768px) {
+    font-size: 17px;
+  }
+}
+
+.mil-journey-portrait {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 120%;
+  border-radius: 10px;
+  background-color: $gs-5;
+
+  & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  @media screen and (max-width: 992px) {
+    max-width: 360px;
+    padding-bottom: 110%;
+  }
+}
+
+.mil-journey-steps {
+  position: relative;
+  padding: 0 0 0 0;
+  margin: 0 0 90px;
+  list-style: none;
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    width: 1px;
+    background-color: $dt-10;
+  }
+
+  @media screen and (max-width: 768px) {
+    margin-bottom: 60px;
+  }
+}
+
+.mil-journey-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 50px 160px 1fr;
+  gap: 0 40px;
+  padding: 0 0 70px;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid $accent;
+    background-color: $light;
+    transition: background-color $t-md, transform $t-md;
+  }
+
+  &:hover:before {
+    background-color: $accent;
+    transform: scale(1.2);
+  }
+
+  @media screen and (max-width: 992px) {
+    grid-template-columns: 50px 1fr;
+    gap: 0 30px;
+    padding-bottom: 54px;
+  }
+
+  @media screen and (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 40px;
+    padding-bottom: 44px;
+  }
+}
+
+.mil-journey-index {
+  padding-top: 4px;
+  padding-left: 28px;
+  text-align: left;
+  color: $dt-30;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+
+  @media screen and (max-width: 768px) {
+    display: none;
+  }
+}
+
+.mil-journey-period {
+  padding-top: 5px;
+  color: $accent;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  @media screen and (max-width: 992px) {
+    grid-column: 2;
+    margin-bottom: 8px;
+  }
+
+  @media screen and (max-width: 768px) {
+    grid-column: 1;
+  }
+}
+
+.mil-journey-step-title {
+  grid-column: 3;
+  margin-bottom: 14px;
+  font-size: 26px;
+  line-height: 120%;
+  letter-spacing: -0.01em;
+
+  @media screen and (max-width: 992px) {
+    grid-column: 2;
+    font-size: 23px;
+  }
+
+  @media screen and (max-width: 768px) {
+    grid-column: 1;
+    font-size: 21px;
+  }
+}
+
+.mil-journey-step-text {
+  grid-column: 3;
+  max-width: 62ch;
+  margin: 0;
+  color: $dt-60;
+  font-size: 16px;
+  line-height: 165%;
+
+  @media screen and (max-width: 992px) {
+    grid-column: 2;
+  }
+
+  @media screen and (max-width: 768px) {
+    grid-column: 1;
+  }
+}
+
+.mil-journey-outro {
+  padding: 60px;
+  border-radius: 12px;
+  background-color: $gs-5;
+
+  @media screen and (max-width: 768px) {
+    padding: 34px 26px;
+  }
+}
+
+.mil-journey-outro-text {
+  max-width: 62ch;
+  margin: 0 0 34px;
+  color: $dt-70;
+  font-size: 19px;
+  line-height: 160%;
+
+  @media screen and (max-width: 768px) {
+    font-size: 17px;
+  }
+}
+
+.mil-journey-outro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 40px;
+}
+
+/* contact page */
+.mil-contact {
+  padding: 0 0 120px;
+
+  @media screen and (max-width: 992px) {
+    padding-bottom: 90px;
+  }
+}
+
+.mil-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-bottom: 60px;
+
+  @media screen and (max-width: 992px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mil-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 44px;
+  border: 1px solid $dt-5;
+  border-radius: 12px;
+  background-color: $light;
+  transition: border-color $t-md, box-shadow $t-md, transform $t-md;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(110, 99, 232, 0.35);
+    box-shadow: 0 30px 60px -40px rgba(110, 99, 232, 0.45);
+  }
+
+  @media screen and (max-width: 768px) {
+    padding: 28px 24px;
+  }
+}
+
+.mil-contact-card-label {
+  color: $accent;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.mil-contact-card-value {
+  color: $dark;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  transition: color $t-md;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent;
+  }
+}
+
+.mil-contact-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 20px;
+  margin-top: 10px;
+  border-top: 1px solid $dt-5;
+}
+
+.mil-copy-btn {
+  min-width: 84px;
+  padding: 10px 18px;
+  border: 1px solid $dt-10;
+  border-radius: 40px;
+  background: transparent;
+  color: $dt-70;
+  font-family: $font-1;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: $t-md;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $accent;
+    background-color: $accent;
+    color: $light;
+  }
+
+  &:focus-visible {
+    outline: 1px solid $accent;
+    outline-offset: 3px;
+  }
+}
+
+.mil-contact-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 34px;
+
+  & p {
+    margin: 0;
+    color: $dt-50;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px 11px 14px;
+    border: 1px solid $dt-10;
+    border-radius: 40px;
+    color: $dt-70;
+    font-size: 14px;
+    transition: $t-md;
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $accent;
+      background-color: $accent;
+      color: $light;
+      transform: translateY(-2px);
+    }
+  }
+}

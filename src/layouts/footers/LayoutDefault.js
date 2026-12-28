@@ -1,128 +1,78 @@
 import Link from "next/link";
-import AppData from "@data/app.json";
-import ArrowIcon from "@layouts/svg-icons/Arrow";
 import { useRouter } from "next/router";
 
-const DefaultFooter = ({ extraClass }) => {
+import AppData from "@data/app.json";
+import ArrowIcon from "@layouts/svg-icons/Arrow";
+import SocialIcon from "@layouts/svg-icons/Social";
+
+const EMAIL = "muraliadapauxui@gmail.com";
+
+const DefaultFooter = () => {
   const { asPath } = useRouter();
+  const menu = Array.isArray(AppData?.footer?.menu) ? AppData.footer.menu : [];
+  const social = Array.isArray(AppData?.social) ? AppData.social : [];
+  const year = new Date().getFullYear();
+
+  const isActive = (link) => (asPath.indexOf(link) !== -1 && link !== "/") || asPath === link;
 
   return (
-    <>
-      {/* footer */}
-      <footer className="mil-dark-bg">
-        <div className="mi-invert-fix">
-          <div className="container mil-p-120-60">
-            <div className="row justify-content-between">
-              <div className="col-md-8 col-lg-9 mil-mb-60">
-                <div className="mil-muted mil-logo mil-up mil-mb-30">
-                  {AppData.footer.logo.text}
-                </div>
+    <footer className="mil-dark-bg mil-footer" id="contact-footer">
+      <div className="mi-invert-fix">
+        <div className="container">
+          <div className="mil-footer-top">
+            <p className="mil-footer-status mil-up">
+              <span className="mil-footer-status-dot" aria-hidden="true" />
+              Looking for full time job opportunities..
+            </p>
+            <h2 className="mil-footer-title mil-up">{AppData?.footer?.logo?.text ?? ""}</h2>
+            <a href={`mailto:${EMAIL}`} className="mil-footer-mail mil-up">
+              <span>{EMAIL}</span>
+              <ArrowIcon />
+            </a>
+          </div>
 
-                <h5 className="mil-light-soft mil-up mil-mb-30">
-                  Looking for full time job opportunities..
-                </h5>
-                <a
-                  href="mailto:muraliadapauxui@gmail.com"
-                  className="mil-footer-mail mil-up"
-                >
-                  <span>muraliadapauxui@gmail.com</span>
-                  <ArrowIcon />
-                </a>
-                <div className="col-md-4 col-8 col-lg-6">
-                  {/* <form action={AppData.settings.mailchimp.url} method="post" target="_blank" className="mil-subscribe-form mil-up ">
-                            <input type="email" placeholder="Enter our email" name="EMAIL" required />
-                            <input type="hidden" name={AppData.settings.mailchimp.key} />
-                            <button type="submit" className="mil-button mil-icon-button-sm mil-arrow-place">
-                                <ArrowIcon />
-                            </button>
-                        </form> */}
-                </div>
-              </div>
-              <div className="col-md-4 col-lg-3">
-                {/* <div
-                  className="row justify-content-end "
-                > */}
-                <div className="row justify-content-end justify-content-sm-start">
-                  <nav className="mil-footer-menu mil-mb-60  ">
-                    <ul className="text-left">
-                      {AppData.footer.menu.map((item, key) => (
-                        <li
-                          key={`footer-menu-item-${key}`}
-                          className={
-                            (asPath.indexOf(item.link) != -1 &&
-                              item.link != "/") ||
-                            asPath == item.link
-                              ? "mil-active mil-up"
-                              : "mil-up"
-                          }
-                        >
-                          <Link target="_blank" href={item.link}>
-                            {item.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                </div>
-                {/* <div className="col-md-6 col-lg-5">
+          <div className="mil-footer-grid">
+            <nav className="mil-footer-nav mil-up" aria-label="Footer">
+              <ul>
+                {menu.map((item) => (
+                  <li key={`footer-menu-${item.link}`} className={isActive(item.link) ? "mil-active" : ""}>
+                    <Link href={item.link}>{item.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-                                <ul className="mil-menu-list mil-up mil-mb-60">
-                                    <li><a href="#." className="mil-light-soft">Privacy Policy</a></li>
-                                    <li><a href="#." className="mil-light-soft">Terms and conditions</a></li>
-                                    <li><a href="#." className="mil-light-soft">Cookie Policy</a></li>
-                                    <li><a href="#." className="mil-light-soft">Careers</a></li>
-                                </ul>
-
-                            </div> */}
-                {/* </div> */}
-              </div>
+            <div className="mil-footer-social-block mil-up">
+              <p className="mil-footer-follow">{AppData?.footer?.copy ?? ""}</p>
+              <ul className="mil-footer-social">
+                {social.map((item) => (
+                  <li key={`footer-social-${item.title}`}>
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={item.title}
+                      data-label={item.title}
+                    >
+                      <SocialIcon name={item.title} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
+          </div>
 
-            {/* <div className="row justify-content-between flex-sm-row-reverse"> */}
-            {/* <div className="col-md-7 col-lg-6">
-
-                        <div className="row justify-content-between">
-
-                            <div className="col-md-6 col-lg-5 mil-mb-60">
-
-                                <h6 className="mil-muted mil-up mil-mb-30">Canada</h6>
-
-                                <p className="mil-light-soft mil-up">71 South Los Carneros Road, California <span className="mil-no-wrap">+51 174 705 812</span></p>
-
-                            </div>
-                            <div className="col-md-6 col-lg-5 mil-mb-60">
-
-                                <h6 className="mil-muted mil-up mil-mb-30">Germany</h6>
-
-                                <p className="mil-light-soft mil-up">Leehove 40, 2678 MC De Lier, Netherlands <span className="mil-no-wrap">+31 174 705 811</span></p>
-
-                            </div>
-                        </div>
-
-                    </div> */}
-            <p className="mil-light-soft mil-up">{AppData.footer.copy}</p>
-
-            <div className="col-md-4 col-lg-6 ">
-              <div className="mil-vert-between">
-                <div className="">
-                  <ul className="mil-social-icons mil-up">
-                    {AppData.social.map((item, key) => (
-                      <li key={`footer-social-item-${key}`}>
-                        <a href={item.link} target="_blank" className="">
-                          <img src={item.image} className="mil-social-icon" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-            {/* </div> */}
+          <div className="mil-footer-bottom mil-up">
+            <p>© {year} Murali Krishna. Senior Product Designer.</p>
+            <a href="#top" className="mil-footer-top-link">
+              <span>Back to top</span>
+              <ArrowIcon />
+            </a>
           </div>
         </div>
-      </footer>
-      {/* footer end */}
-    </>
+      </div>
+    </footer>
   );
 };
+
 export default DefaultFooter;

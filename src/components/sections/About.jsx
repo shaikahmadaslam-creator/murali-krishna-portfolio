@@ -21,6 +21,12 @@ const AboutSection = () => {
                   dangerouslySetInnerHTML={{ __html: Data.description }}
                 />
 
+                <ul className="mil-about-domains mil-up" aria-label="Domains">
+                  {(Data.domains ?? []).map((domain) => (
+                    <li key={domain}>{domain}</li>
+                  ))}
+                </ul>
+
                 <Link href={Data.link} className="mil-link mil-dark mil-arrow-place mil-up mil-about-link">
                   <span dangerouslySetInnerHTML={{ __html: Data.subtitle }} />
                   <ArrowIcon />
@@ -33,7 +39,7 @@ const AboutSection = () => {
                   <LinesIcon />
                 </div>
                 <div
-                  className="mil-up mil-img-frame"
+                  className="mil-up mil-img-frame mil-about-frame"
                   style={{ paddingBottom: "160%" }}
                 >
                   <img

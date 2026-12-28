@@ -10,5 +10,14 @@
   "title": "I Forge Digital Future!",
   "description": "I’m Murali Krishna, a <span class=\"mil-bold\">Senior Product Designer</span> with <span class=\"mil-bold\">~4 years</span> of experience crafting user-centric digital products. I specialize in transforming complex problems into intuitive user experiences and clean, scalable interfaces.<br><br>My work spans diverse domains including <span class=\"mil-bold\">travel, social platforms, mobility, edtech, health, e-commerce, and SaaS,</span> where I’ve designed solutions for both web and mobile ecosystems.<br><br>Currently at <span class=\"mil-bold\">MiVoyage</span>, I lead <span class=\"mil-bold\">end-to-end product design</span>, from discovery and user research to design systems and final delivery. I collaborate closely with product managers and engineers to create impactful, user-focused experiences that align business goals with real user needs.",
   "subtitle": "MY PROFESSIONAL PROFILE",
-  "link": "/about-me"
+  "link": "/about-me",
+  "domains": [
+    "Travel",
+    "Social platforms",
+    "Mobility",
+    "Edtech",
+    "Health",
+    "E-commerce",
+    "SaaS"
+  ]
 }
