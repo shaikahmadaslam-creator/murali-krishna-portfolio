@@ -1,59 +1,49 @@
-import Data from "@data/sections/latest-posts.json";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 
+import Data from "@data/sections/latest-posts.json";
+import ArrowIcon from "@layouts/svg-icons/Arrow";
+
+import { RevealAnimation } from "../../common/revealAnims";
+
 const LatestPostsSection = () => {
+  const rootRef = useRef(null);
+  const items = Array.isArray(Data) ? Data.filter((item) => item?.image && item?.link) : [];
+
+  useEffect(function playPassionReveals() {
+    const stop = RevealAnimation(rootRef.current);
+    return function cleanupPassionReveals() {
+      stop();
+    };
+  }, []);
+
   return (
-    <>
-      {/* blog */}
-      <section id="my-passion">
-        <div className="container mil-p-120-60">
-          <div className="row align-items-center mil-mb-30">
-            <div className="col-lg-6 mil-mb-30">
-              <h3 className="mil-up">My Passion</h3>
-            </div>
-            <div className="col-lg-6 mil-mb-30">
-              {/* <div className="mil-adaptive-right mil-up">
-                                <a href={Data.button.link} className="mil-link mil-dark mil-arrow-place">
-                                    <span>{Data.button.label}</span>
-                                    <ArrowIcon />
-                                </a>
-                            </div> */}
-            </div>
-          </div>
-          <div className="row">
-            {Data.map((item, key) => (
-              <div className="col-lg-6" key={`blog-post-${key}`}>
-                {
-                  <Link
-                    href={item.link}
-                    // href={item.link}
-                    // href={item.links.url}
-                    className="mil-blog-card mil-mb-60"
-                  >
-                    <div className="mil-cover-frame mil-up">
-                      <img src={item.image} alt={item.title} />
-                    </div>
-                    {/* <div className="mil-post-descr">
-                                    <div className="mil-labels mil-up mil-mb-30">
-                                        <div className="mil-label mil-upper mil-accent">{item.category}</div>
-                                        <div className="mil-label mil-upper"><Date dateString={item.date} /></div>
-                                    </div>
-                                    <h4 className="mil-up mil-mb-30">{item.title}</h4>
-                                    <p className="mil-post-text mil-up mil-mb-30">{item.short}</p>
-                                    <div className="mil-link mil-dark mil-arrow-place mil-up">
-                                        <span>Read more</span>
-                                        <ArrowIcon />
-                                    </div>
-                                </div> */}
-                  </Link>
-                }
-              </div>
-            ))}
-          </div>
+    <section id="my-passion" className="mil-passion" ref={rootRef}>
+      <div className="container">
+        <div className="mil-cases-head">
+          <h3 className="mil-up">My Passion</h3>
+          <p className="mil-cases-lead mil-up">What I make when nobody is asking: drawings and photographs.</p>
         </div>
-      </section>
-      {/* blog end */}
-    </>
+        <div className="row">
+          {items.map((item, index) => (
+            <div className="col-lg-6" key={item.link}>
+              <Link href={item.link} className="mil-passion-card">
+                <span className="mil-passion-cover mil-reveal" data-reveal={index % 2 ? "right" : "left"}>
+                  <img src={item.image} alt={item.kicker ?? item.title ?? ""} loading="lazy" />
+                </span>
+                <span className="mil-passion-meta">
+                  <span className="mil-passion-kicker">{item.kicker ?? ""}</span>
+                  <span className="mil-passion-title">
+                    {item.title ?? "Explore"}
+                    <ArrowIcon />
+                  </span>
+                </span>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 

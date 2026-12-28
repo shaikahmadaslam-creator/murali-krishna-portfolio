@@ -21,6 +21,13 @@ const DefaultFooter = ({ extraClass }) => {
                 <h5 className="mil-light-soft mil-up mil-mb-30">
                   Looking for full time job opportunities..
                 </h5>
+                <a
+                  href="mailto:muraliadapauxui@gmail.com"
+                  className="mil-footer-mail mil-up"
+                >
+                  <span>muraliadapauxui@gmail.com</span>
+                  <ArrowIcon />
+                </a>
                 <div className="col-md-4 col-8 col-lg-6">
                   {/* <form action={AppData.settings.mailchimp.url} method="post" target="_blank" className="mil-subscribe-form mil-up ">
                             <input type="email" placeholder="Enter our email" name="EMAIL" required />

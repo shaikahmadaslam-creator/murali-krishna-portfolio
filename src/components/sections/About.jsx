@@ -1,6 +1,7 @@
 import Data from "@data/sections/about.json";
 import LinesIcon from "@layouts/svg-icons/Lines";
 import Link from "next/link";
+import ArrowIcon from "@layouts/svg-icons/Arrow";
 
 const AboutSection = () => {
   return (
@@ -17,17 +18,12 @@ const AboutSection = () => {
                 />
                 <div
                   className="mil-text mil-up mil-mb-30"
-                  style={{ textAlign: "justify" }}
                   dangerouslySetInnerHTML={{ __html: Data.description }}
                 />
 
-                <Link href={Data.link}>
-                  <div className="mil-about-quote">
-                    <h6
-                      className="mil-quote mil-up"
-                      dangerouslySetInnerHTML={{ __html: Data.subtitle }}
-                    />
-                  </div>
+                <Link href={Data.link} className="mil-link mil-dark mil-arrow-place mil-up mil-about-link">
+                  <span dangerouslySetInnerHTML={{ __html: Data.subtitle }} />
+                  <ArrowIcon />
                 </Link>
               </div>
             </div>

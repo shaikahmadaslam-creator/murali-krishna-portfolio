@@ -1,120 +1,115 @@
-import Data from "@data/sections/my-case-study.json";
-import Date from "@library/date";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+
+import Data from "@data/sections/my-case-study.json";
 import ArrowIcon from "@layouts/svg-icons/Arrow";
 
-const MyCaseStudy = () => {
-  return (
-    <>
-      <section id="case-study" style={{ paddingTop: '80px' }}>
-        <div className="container ">
-          <div className="row align-items-center mil-mb-30">
-            <div className="col-lg-6 mil-mb-30">
-              <h3 className="mil-up">My Case Study</h3>
-            </div>
-          </div>
-          <div className="row">
-            {Data.map((item, key) => (
-              <div className="row mb-4" key={`blog-post-${key}`}>
-                <div className="col-md-6">
-                  {item.projectLink ? (
-                    <Link href={item.projectLink}>
-                      <div className="mil-blog-card" style={{ cursor: 'pointer' }}>
-                        <div className="mil-cover-frame mil-up">
-                          <img src={item.image} alt={item.title} />
-                        </div>
-                      </div>
-                    </Link>
-                  ) : (
-                    <div className="mil-blog-card">
-                      <div className="mil-cover-frame mil-up">
-                        <img src={item.image} alt={item.title} />
-                      </div>
-                    </div>
-                  )}
-                </div>
-                <div
-                  className="col-md-6 container  mil-up  mil-blog-card mil-blog-content mil-post-descr"
-                  style={{ alignItems: "center", flex: 1 }}
-                >
-                  <h4 className="mil-mb-10 mil-text-lg">{item.title}</h4>
+import { RevealAnimation } from "../../common/revealAnims";
 
-                  <ul className="custom-list">
-                    {item.points.map((point, key) => (
-                      <li key={`point-${key}`}>{point}</li>
-                    ))}
-                  </ul>
-                  <h1
-                    className="mil-up mil-text-sm mil-mb-10  "
-                    dangerouslySetInnerHTML={{ __html: "Project Overview" }}
-                  />
-                  <h6
-                    className="mil-up   mil-mb-10 mil-case-study-description  "
-                    dangerouslySetInnerHTML={{ __html: item.description }}
-                  />
-                  <h1
-                    className="mil-up mil-mb-10 mil-text-sm mil-blog-content"
-                    style={{ display: item.note ? "flex" : "none" }}
-                    dangerouslySetInnerHTML={{ __html: "Note:" }}
-                  />
-                  <a
-                    href={"mailto:muraliadapauxui@gmail.com"}
-                    target="_blank"
-                    className="mil-up mil-case-study-content mil-mb-10 "
-                    style={{
-                      color: "#0645AD",
-                      cursor: "pointer",
-                      display: item?.note ? "flex" : "none",
-                      marginTop: 10,
-                    }}
-                    dangerouslySetInnerHTML={{ __html: item?.note }}
-                  />
-                  <h1
-                    className="mil-up mil-mb-10 mil-text-sm mil-blog-content "
-                    style={{ display: item.caseStudy ? "flex" : "none" }}
-                    dangerouslySetInnerHTML={{ __html: "Case Study" }}
-                  />
-                  <a
-                    href={item.caseStudyLink}
-                    target="_blank"
-                    className="mil-up mil-case-study-content mil-mb-10 "
-                    style={{ color: "#0645AD", cursor: "pointer" }}
-                    dangerouslySetInnerHTML={{ __html: item.caseStudy }}
-                  />
-                  <h5
-                    className="mil-up mil-mb-0 mil-mt-10  mil-text-sm "
-                    style={{
-                      display: item.protoType ? "flex" : "none",
-                      paddingTop: item?.caseStudy ? 0 : 10,
-                    }}
-                    dangerouslySetInnerHTML={{ __html: "Prototype link" }}
-                  />
-                  <a
-                    href={item.protoTypeLink}
-                    target="_blank"
-                    className="mil-up  mil-case-study-content mil-mb-10 "
-                    style={{ color: "#0645AD", cursor: "pointer" }}
-                    dangerouslySetInnerHTML={{ __html: item.protoType }}
-                  />
-                </div>
-                {key !== Data.length - 1 && (
-                  <div className="col-12 mil-mt-10  ">
-                    <hr
-                      style={{
-                        borderWidth: "0.1px",
-                        width: "50%",
-                        margin: "0 auto",
-                        borderColor: "rgba(0, 0, 0, .1)",
-                      }}
-                    />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+const CONTACT_EMAIL = "muraliadapauxui@gmail.com";
+
+const CaseLink = ({ href, label, external }) => (
+  <a
+    href={href}
+    className="mil-link mil-dark mil-arrow-place mil-case-link"
+    target={external ? "_blank" : undefined}
+    rel={external ? "noreferrer" : undefined}
+  >
+    <span>{label}</span>
+    <ArrowIcon />
+  </a>
+);
+
+const CaseActions = ({ item }) => {
+  const actions = [];
+  if (item?.projectLink) {
+    actions.push(
+      <Link href={item.projectLink} className="mil-link mil-dark mil-arrow-place mil-case-link" key="project">
+        <span>Read case study</span>
+        <ArrowIcon />
+      </Link>
+    );
+  }
+  if (item?.caseStudyLink) {
+    actions.push(<CaseLink href={item.caseStudyLink} label="Case study" external key="case" />);
+  }
+  if (item?.protoTypeLink) {
+    actions.push(
+      <CaseLink
+        href={item.protoTypeLink}
+        label={item.protoType?.toLowerCase().includes("file") ? "Open file" : "Prototype"}
+        external
+        key="proto"
+      />
+    );
+  }
+  if (actions.length === 0) return null;
+  return <div className="mil-case-actions">{actions}</div>;
+};
+
+const CaseCard = ({ item, index }) => {
+  const flipped = index % 2 === 1;
+  const cover = (
+    <div className={`mil-case-cover mil-reveal${flipped ? " mil-case-cover-right" : ""}`} data-reveal={flipped ? "right" : "left"}>
+      <img src={item.image} alt={item.title} loading="lazy" />
+    </div>
+  );
+
+  return (
+    <article className={`mil-case-card${flipped ? " mil-case-card-flipped" : ""}`}>
+      <div className="mil-case-media">
+        {item?.projectLink ? (
+          <Link href={item.projectLink} className="mil-case-media-link" aria-label={`Read the ${item.title} case study`}>
+            {cover}
+          </Link>
+        ) : (
+          cover
+        )}
+      </div>
+      <div className="mil-case-body mil-reveal-group">
+        <ul className="mil-case-tags" aria-label="Disciplines">
+          {(item?.points ?? []).map((point) => (
+            <li key={`${item.title}-${point}`}>{point}</li>
+          ))}
+        </ul>
+        <h4 className="mil-case-title">{item.title}</h4>
+        <p className="mil-case-text">{item.description}</p>
+        {item?.note ? (
+          <p className="mil-case-note">
+            Own product. <a href={`mailto:${CONTACT_EMAIL}`}>Ask me about it</a>
+          </p>
+        ) : null}
+        <CaseActions item={item} />
+      </div>
+    </article>
+  );
+};
+
+const MyCaseStudy = () => {
+  const rootRef = useRef(null);
+  const items = Array.isArray(Data) ? Data.filter((item) => item?.title && item?.image) : [];
+
+  useEffect(function playCaseReveals() {
+    const stop = RevealAnimation(rootRef.current);
+    return function cleanupCaseReveals() {
+      stop();
+    };
+  }, []);
+
+  return (
+    <section id="case-study" className="mil-cases" ref={rootRef}>
+      <div className="container">
+        <div className="mil-cases-head">
+          <h3 className="mil-up">My Case Study</h3>
+          <p className="mil-cases-lead mil-up">Selected product work across food delivery, retail, SaaS, fintech and design systems.</p>
         </div>
-      </section>
-    </>
+        <div className="mil-cases-list">
+          {items.map((item, index) => (
+            <CaseCard item={item} index={index} key={item.title} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 
